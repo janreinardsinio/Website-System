@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products - ShopEase</title>
+    <link rel="stylesheet" href="../admin-css/style.css">
+    <link rel="stylesheet" href="../admin-css/products.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🛍️ ShopEase</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="products.html" class="active">Manage Products</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="orders.html">Orders</a>
+        <a href="users.html">Manage Users</a>
+        <a href="reports.html">Reports</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h1>Manage Products</h1>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+        <!-- PRODUCT HEADER -->
+        <div class="product-header">
+            <h2>Product List</h2>
+            <button id="addProductBtn">+ Add Product</button>
+        </div>
+
+        <!-- SEARCH PRODUCT -->
+        <div class="search-container">
+            <input type="text" id="searchProduct" placeholder="Search products...">
+        </div>
+
+        <!-- ADD / EDIT PRODUCT FORM -->
+        <div class="product-form-container" id="productModal" hidden>
+            <div class="product-form">
+                <h2 id="productFormTitle">Add New Product</h2>
+
+                <form id="productForm">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" required>
+
+                    <label for="productCategory">Category</label>
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Food">Food</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="productPrice">Price</label>
+                    <input type="number" id="productPrice" min="0.01" step="0.01" required>
+
+                    <label for="productStock">Stock</label>
+                    <input type="number" id="productStock" min="0" step="1" required>
+
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" rows="4"></textarea>
+
+                    <div class="form-buttons">
+                        <button type="submit" id="saveProductBtn">Save Product</button>
+                        <button type="button" id="cancelProductBtn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- PRODUCT TABLE -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody">
+                    <!-- Products will appear here -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="../js/app.js"></script>
+
+</body>
+</html>

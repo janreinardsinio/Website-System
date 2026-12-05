@@ -1,14 +1,77 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - ShopEase</title>
+    
+    <link rel="stylesheet" href="../admin-css/style.css">
+    <link rel="stylesheet" href="../admin-css/user.css">
 </head>
 
 <body>
-  
-</body>
 
+    <div class="sidebar">
+        <h2>🛍️ ShopEase</h2>
+
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="products.html">Browse Products</a>
+        <a href="cart.html">My Cart</a>
+        <a href="orders.html">My Orders</a>
+        <a href="profile.html">My Profile</a>
+    </div>
+
+    <div class="main-content">
+
+        <div class="header">
+            <h1>User Dashboard</h1>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+        <h2 id="welcomeMessage">Welcome to ShopEase!</h2>
+
+        <p style="margin: 10px 0 25px; color: #666;">
+            Browse products and manage your orders here.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Available Products</h3>
+                <p>0</p>
+            </div>
+
+            <div class="card">
+                <h3>My Orders</h3>
+                <p>0</p>
+            </div>
+
+            <div class="card">
+                <h3>Cart Items</h3>
+                <p>0</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // USER DASHBOARD SECURITY
+        let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+        if (!currentUser || currentUser.role !== "user") {
+            alert("Access denied! User account required.");
+            window.location.href = "../index.html";
+        } else {
+            document.getElementById("welcomeMessage").textContent =
+                "Welcome, " + currentUser.fullname + "!";
+        }
+
+        function logout() {
+            localStorage.removeItem("currentUser");
+            window.location.href = "../index.html";
+        }
+    </script>
+
+</body>
 </html>
